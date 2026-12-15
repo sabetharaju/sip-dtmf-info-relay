@@ -7,9 +7,7 @@ and how it was worked around.
 ## Objective
 
 Demonstrate and capture DTMF signal transmission over an established SIP
-call, and understand the difference between the two real-world DTMF
-delivery methods: RFC 2833 (in-band, over RTP) and SIP INFO (out-of-band,
-pure signaling).
+call, and understand the difference between two common DTMF relay methods: RFC 2833 (RTP telephone-events, sent in the media stream) and SIP INFO (out-of-band, sent in SIP signaling).
 
 ## Tools Used
 
@@ -44,7 +42,7 @@ wasn't available in this environment (a restricted, non-elevated account).
 
 Rather than force elevation, the scenario was rebuilt around **SIP INFO with
 an `application/dtmf-relay` body** — a real, production-used alternative to
-RFC 2833 (the same method Cisco CUCM/CUBE support for DTMF relay). This only
+RFC 2833 (a DTMF relay option also supported on Cisco CUBE). This only
 needs ordinary SIP signaling, no RTP or raw sockets at all.
 
 Commands used:
@@ -91,8 +89,8 @@ Duration=200
   RFC 2833 RTP-based DTMF) and diagnosed it correctly rather than assuming
   it was a scenario/syntax bug.
 - Adapted by implementing SIP INFO-based DTMF relay instead — a real,
-  production-used alternative method (the same one Cisco CUCM/CUBE support),
+  production-used alternative method (also supported on Cisco CUBE),
   not just a workaround.
-- Learned to distinguish RFC 2833 (in-band RTP telephone-events) from SIP
+- Learned to distinguish RFC 2833 (RTP telephone-events) from SIP
   INFO (out-of-band signaling) DTMF delivery — a practical distinction when
   troubleshooting real VoIP DTMF issues.
